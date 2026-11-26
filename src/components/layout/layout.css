@@ -1,1 +1,213 @@
-.app-shell{display:flex;min-height:100vh;background:#f5f7fb}.sidebar{width:250px;background:#172b4d;color:#d7e0ed;display:flex;flex-direction:column;flex-shrink:0;padding:25px 16px 18px}.brand{display:flex;align-items:center;gap:11px;padding:0 9px 32px;color:#fff}.brand-mark{width:39px;height:39px;border-radius:10px;background:#29466f;display:grid;place-items:center}.brand strong{display:block;font-size:15px;letter-spacing:1.8px}.brand span{display:block;font-size:9px;letter-spacing:1.5px;color:#9eb1ca;margin-top:4px}.sidebar-caption{font-size:10px;font-weight:700;letter-spacing:1.1px;color:#8297b3;padding:0 11px 12px}.side-nav{display:grid;gap:6px}.nav-item{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:#c1ccdb;text-align:left;padding:12px 11px;border-radius:7px;font:inherit;font-size:13px;cursor:pointer}.nav-item:hover,.nav-item.active{background:#2c4b76;color:#fff}.nav-item.active{box-shadow:inset 3px 0 #8db4e8}.sidebar-bottom{margin-top:auto;border-top:1px solid #304767;padding:17px 10px 0;color:#aab9cc;font-size:11px}.online-dot{display:inline-block;width:7px;height:7px;background:#65c69a;border-radius:50%;margin-right:7px}.main-area{min-width:0;flex:1}.topbar{height:68px;background:#fff;border-bottom:1px solid #e8edf3;display:flex;align-items:center;justify-content:space-between;padding:0 34px}.breadcrumb{font-size:12px;color:#69788d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.breadcrumb span{padding:0 8px;color:#b5bfcb}.topbar-actions{display:flex;align-items:center;gap:17px}.icon-button{border:0;background:none;color:#75849a;cursor:pointer;padding:5px}.user-chip{display:flex;align-items:center;gap:9px;border-left:1px solid #e8edf3;padding-left:17px;color:#33445b}.avatar{width:32px;height:32px;border-radius:50%;background:#e8eef7;color:#29466f;display:grid;place-items:center;font-size:11px;font-weight:700}.user-chip strong{display:block;font-size:11px}.user-chip small{display:block;font-size:10px;color:#8793a3;margin-top:3px}.page-area{padding:30px 34px 55px;max-width:1600px;margin:auto}@media(max-width:850px){.sidebar{width:215px}.page-area{padding:24px 20px}}@media(max-width:650px){.app-shell{display:block}.sidebar{width:auto;padding:13px}.brand{padding:0 7px 13px}.sidebar-caption,.sidebar-bottom{display:none}.side-nav{display:flex;overflow-x:auto}.nav-item{white-space:nowrap;width:auto;padding:10px;font-size:11px}.topbar{height:55px;padding:0 15px}.breadcrumb{font-size:10px}.topbar-actions{gap:8px}.user-chip{padding-left:8px}.user-chip>div:not(.avatar){display:none}.page-area{padding:20px 13px 38px}}
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background: #f5f7fb;
+}
+.sidebar {
+  width: 250px;
+  background: #172b4d;
+  color: #d7e0ed;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  padding: 25px 16px 18px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 9px 32px;
+  color: #fff;
+}
+.brand-mark {
+  width: 39px;
+  height: 39px;
+  border-radius: 10px;
+  background: #29466f;
+  display: grid;
+  place-items: center;
+}
+.brand strong {
+  display: block;
+  font-size: 15px;
+  letter-spacing: 1.8px;
+}
+.brand span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #9eb1ca;
+  margin-top: 4px;
+}
+.sidebar-caption {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+  color: #8297b3;
+  padding: 0 11px 12px;
+}
+.side-nav {
+  display: grid;
+  gap: 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: #c1ccdb;
+  text-align: left;
+  padding: 12px 11px;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.nav-item:hover,
+.nav-item.active {
+  background: #2c4b76;
+  color: #fff;
+}
+.nav-item.active {
+  box-shadow: inset 3px 0 #8db4e8;
+}
+.sidebar-bottom {
+  margin-top: auto;
+  border-top: 1px solid #304767;
+  padding: 17px 10px 0;
+  color: #aab9cc;
+  font-size: 11px;
+}
+.online-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #65c69a;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+.main-area {
+  min-width: 0;
+  flex: 1;
+}
+.topbar {
+  height: 68px;
+  background: #fff;
+  border-bottom: 1px solid #e8edf3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 34px;
+}
+.breadcrumb {
+  font-size: 12px;
+  color: #69788d;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.breadcrumb span {
+  padding: 0 8px;
+  color: #b5bfcb;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+.icon-button {
+  border: 0;
+  background: none;
+  color: #75849a;
+  cursor: pointer;
+  padding: 5px;
+}
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border-left: 1px solid #e8edf3;
+  padding-left: 17px;
+  color: #33445b;
+}
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e8eef7;
+  color: #29466f;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+}
+.user-chip strong {
+  display: block;
+  font-size: 11px;
+}
+.user-chip small {
+  display: block;
+  font-size: 10px;
+  color: #8793a3;
+  margin-top: 3px;
+}
+.page-area {
+  padding: 30px 34px 55px;
+  max-width: 1600px;
+  margin: auto;
+}
+@media (max-width: 850px) {
+  .sidebar {
+    width: 215px;
+  }
+  .page-area {
+    padding: 24px 20px;
+  }
+}
+@media (max-width: 650px) {
+  .app-shell {
+    display: block;
+  }
+  .sidebar {
+    width: auto;
+    padding: 13px;
+  }
+  .brand {
+    padding: 0 7px 13px;
+  }
+  .sidebar-caption,
+  .sidebar-bottom {
+    display: none;
+  }
+  .side-nav {
+    display: flex;
+    overflow-x: auto;
+  }
+  .nav-item {
+    white-space: nowrap;
+    width: auto;
+    padding: 10px;
+    font-size: 11px;
+  }
+  .topbar {
+    height: 55px;
+    padding: 0 15px;
+  }
+  .breadcrumb {
+    font-size: 10px;
+  }
+  .topbar-actions {
+    gap: 8px;
+  }
+  .user-chip {
+    padding-left: 8px;
+  }
+  .user-chip > div:not(.avatar) {
+    display: none;
+  }
+  .page-area {
+    padding: 20px 13px 38px;
+  }
+}

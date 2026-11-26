@@ -15,23 +15,47 @@ export default function App() {
 
   const selectedProject = useMemo(
     () => projects.find((item) => item.id === selectedId) || null,
-    [projects, selectedId]
+    [projects, selectedId],
   );
 
   const updateProject = (updated) => {
-    setProjects((current) => current.map((item) => {
-      if(item.id!==updated.id)return item;
-      const changedAfterApproval=item.reviewStatus==="Approved"&&JSON.stringify({...item,reviewStatus:undefined,status:undefined})!==JSON.stringify({...updated,reviewStatus:undefined,status:undefined});
-      return changedAfterApproval?{...updated,reviewStatus:"In Review",status:"In Progress"}:updated;
-    }));
+    setProjects((current) =>
+      current.map((item) => {
+        if (item.id !== updated.id) return item;
+        const changedAfterApproval =
+          item.reviewStatus === "Approved" &&
+          JSON.stringify({
+            ...item,
+            reviewStatus: undefined,
+            status: undefined,
+          }) !==
+            JSON.stringify({
+              ...updated,
+              reviewStatus: undefined,
+              status: undefined,
+            });
+        return changedAfterApproval
+          ? { ...updated, reviewStatus: "In Review", status: "In Progress" }
+          : updated;
+      }),
+    );
   };
 
   const createProject = (details) => {
-    const id = details.projectId || `APQP-${new Date().getFullYear()}-${String(projects.length + 1).padStart(3, "0")}`;
+    const id =
+      details.projectId ||
+      `APQP-${new Date().getFullYear()}-${String(projects.length + 1).padStart(3, "0")}`;
     const project = {
-      ...details, id, projectId: id, status: "In Progress",
+      ...details,
+      id,
+      projectId: id,
+      status: "In Progress",
       createdAt: new Date().toISOString().slice(0, 10),
-      processFlow: [], pfmea: [], controlPlan: [], actions: [], reviewStatus: "Not Started"
+      processFlow: [],
+      pfmea: [],
+      controlPlan: [],
+      actions: [],
+      reviewStatus: "Not Started",
     };
     setProjects((current) => [project, ...current]);
     setSelectedId(id);
@@ -42,13 +66,38 @@ export default function App() {
     setView(next);
     if (next !== "workspace") setSelectedId(null);
   };
-  const openProject = (id) => { setSelectedId(id); setView("workspace"); };
+  const openProject = (id) => {
+    setSelectedId(id);
+    setView("workspace");
+  };
 
   return (
-    <AppLayout view={view} onNavigate={navigate} projectName={selectedProject?.partName}>
-      {view === "dashboard" && <Dashboard projects={projects} onOpenProject={openProject} onViewProjects={() => navigate("projects")} />}
-      {view === "projects" && <ProjectsPage projects={projects} onOpenProject={openProject} onCreateProject={createProject} />}
-      {view === "workspace" && selectedProject && <ProjectWorkspace project={selectedProject} onBack={() => navigate("projects")} onUpdateProject={updateProject} />}
+    <AppLayout
+      view={view}
+      onNavigate={navigate}
+      projectName={selectedProject?.partName}
+    >
+      {view === "dashboard" && (
+        <Dashboard
+          projects={projects}
+          onOpenProject={openProject}
+          onViewProjects={() => navigate("projects")}
+        />
+      )}
+      {view === "projects" && (
+        <ProjectsPage
+          projects={projects}
+          onOpenProject={openProject}
+          onCreateProject={createProject}
+        />
+      )}
+      {view === "workspace" && selectedProject && (
+        <ProjectWorkspace
+          project={selectedProject}
+          onBack={() => navigate("projects")}
+          onUpdateProject={updateProject}
+        />
+      )}
     </AppLayout>
   );
 }
